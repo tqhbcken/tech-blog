@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Trạm Tech là blog tiếng Việt về lập trình web, homelab và những dự án công nghệ thực tế.">
+<meta name="theme-color" content="#101213">
+<title>Trạm Tech — Công nghệ qua những dự án thật</title>
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="topbar">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="Trạm Tech, trang chủ"><span class="mark" aria-hidden="true">›_</span> Trạm<span class="accent">Tech</span></a>
+    <nav aria-label="Điều hướng chính"><a href="#main" aria-current="page">Trang chủ</a><a href="#bai-viet">Bài viết</a><a href="#gioi-thieu">Giới thiệu</a></nav>
+    <div class="tools">
+      <button class="icon-button" id="open-search" type="button" aria-label="Tìm bài viết" title="Tìm bài viết"><span class="search-icon" aria-hidden="true"></span></button>
+      <button class="icon-button" id="theme" type="button" aria-label="Bật giao diện sáng" title="Đổi giao diện"><span aria-hidden="true">☀</span></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="shell">
+  <section class="intro" aria-labelledby="home-title">
+    <p class="kicker"><span class="signal"></span> BLOG CÔNG NGHỆ ĐỘC LẬP</p>
+    <h1 id="home-title">Đọc về tech.<br><em>Bắt tay vào làm.</em></h1>
+    <p class="lede">Lập trình web, homelab và những ghi chép thực tế<br class="desktop-break"> từ các dự án tự tay xây dựng.</p>
+  </section>
+  <section class="feature" aria-labelledby="feature-title">
+    <img src="/assets/android.webp" alt="Điện thoại chạy terminal đặt bên một máy chủ mini" width="768" height="512" fetchpriority="high">
+    <div class="feature-body">
+      <div class="feature-label"><span class="signal"></span> BÀI VIẾT NỔI BẬT</div>
+      <div class="tag homelab">Homelab</div>
+      <h2 id="feature-title"><a href="/bai-viet/android-server.html">Biến điện thoại Android cũ thành máy chủ mini</a></h2>
+      <p>Một chiếc điện thoại, Termux và một trang web chạy ngay trong mạng nhà. Bắt đầu từ những gì bạn đã có.</p>
+      <div class="feature-bottom"><a class="primary" href="/bai-viet/android-server.html">Đọc bài viết</a><span>4 phút đọc</span></div>
+    </div>
+  </section>
+  <section class="posts" id="bai-viet" aria-labelledby="posts-title">
+    <div class="posts-heading">
+      <h2 id="posts-title">Bài viết mới</h2>
+      <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Tìm bài viết…" aria-label="Tìm theo tiêu đề, chủ đề hoặc mô tả"></label>
+    </div>
+    <div class="filters" role="group" aria-label="Lọc theo chủ đề">
+      <button type="button" data-category="all" aria-pressed="true">Tất cả</button>
+      <button type="button" data-category="web" aria-pressed="false">Lập trình web</button>
+      <button type="button" data-category="homelab" aria-pressed="false">Homelab</button>
+      <button type="button" data-category="ai" aria-pressed="false">AI &amp; Công cụ</button>
+    </div>
+    <p id="results-status" class="sr-only" aria-live="polite"></p>
+    <div class="cards">
+      <article class="card" data-category="web">
+        <a class="card-image" aria-hidden="true" tabindex="-1" href="/bai-viet/blog-tinh.html"><img src="/assets/web.webp" alt="" width="768" height="512" loading="lazy"></a>
+        <div class="card-body"><span class="tag web">Lập trình web</span><h3><a href="/bai-viet/blog-tinh.html">Tự làm blog tĩnh với HTML và CSS</a></h3><p>Từ trang đầu tiên đến một blog nhẹ, dễ chỉnh sửa và dễ đưa lên máy chủ.</p><span class="read-time">3 phút đọc</span></div>
+      </article>
+      <article class="card" data-category="homelab">
+        <a class="card-image" aria-hidden="true" tabindex="-1" href="/bai-viet/mang-nha.html"><img src="/assets/network.webp" alt="" width="768" height="512" loading="lazy"></a>
+        <div class="card-body"><span class="tag homelab">Homelab</span><h3><a href="/bai-viet/mang-nha.html">IP nội bộ, cổng và mạng nhà</a></h3><p>Hiểu cách máy tính tìm tới server của bạn, từ địa chỉ IP đến cổng dịch vụ.</p><span class="read-time">3 phút đọc</span></div>
+      </article>
+      <article class="card" data-category="ai">
+        <a class="card-image" aria-hidden="true" tabindex="-1" href="/bai-viet/ai-doc-code.html"><img src="/assets/ai.webp" alt="" width="768" height="512" loading="lazy"></a>
+        <div class="card-body"><span class="tag ai">AI &amp; Công cụ</span><h3><a href="/bai-viet/ai-doc-code.html">Dùng AI để đọc và hiểu code</a></h3><p>Đặt câu hỏi cụ thể, kiểm tra câu trả lời và tự mình lần theo luồng chạy.</p><span class="read-time">3 phút đọc</span></div>
+      </article>
+      <article class="card" data-category="homelab" data-featured hidden>
+        <a class="card-image" aria-hidden="true" tabindex="-1" href="/bai-viet/android-server.html"><img src="/assets/android.webp" alt="" width="768" height="512" loading="lazy"></a>
+        <div class="card-body"><span class="tag homelab">Homelab</span><h3><a href="/bai-viet/android-server.html">Biến điện thoại Android cũ thành máy chủ mini</a></h3><p>Chạy web trong mạng nhà với Termux trên Android.</p><span class="read-time">4 phút đọc</span></div>
+      </article>
+    </div>
+    <div id="empty" class="empty" hidden><p>Không tìm thấy bài viết phù hợp.</p><button class="primary" type="button" id="reset">Xóa bộ lọc</button></div>
+  </section>
+  <section class="about" id="gioi-thieu" aria-labelledby="about-title">
+    <span class="mark about-mark" aria-hidden="true">›_</span>
+    <div><h2 id="about-title">Về Trạm Tech</h2><p>Trạm Tech ghi lại những gì học được khi tự dựng web, chạy máy chủ nhỏ và thử các công cụ mới. Bạn có thể bắt đầu ngay với chiếc máy tính hoặc điện thoại đang có.</p></div>
+  </section>
+</main>
+<footer class="footer"><div class="shell footer-inner"><a class="brand" href="/"><span class="mark" aria-hidden="true">›_</span> Trạm<span class="accent">Tech</span></a><a href="#main">Về đầu trang ↑</a></div></footer>
+</body>
+</html>

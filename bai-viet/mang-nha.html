@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hiểu từng phần của một địa chỉ web nội bộ và biết nên kiểm tra gì khi trang không mở được.">
+<title>IP nội bộ, cổng và mạng nhà — Trạm Tech</title>
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="topbar"><div class="shell header-inner">
+<a class="brand" href="/" aria-label="Trạm Tech, trang chủ"><span class="mark" aria-hidden="true">›_</span> Trạm<span class="accent">Tech</span></a>
+<nav aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/#bai-viet" aria-current="location">Bài viết</a><a href="/#gioi-thieu">Giới thiệu</a></nav>
+<div class="tools"><button class="icon-button" id="theme" type="button" aria-label="Bật giao diện sáng" title="Đổi giao diện"><span aria-hidden="true">☀</span></button></div>
+</div></header>
+<main class="reader" id="main"><article>
+<a class="back" href="/#bai-viet">Tất cả bài viết</a>
+<div><span class="tag homelab">Homelab</span> <span class="read-time"> · 3 phút đọc</span></div>
+<h1>IP nội bộ, cổng và mạng nhà</h1>
+<p class="lede">Hiểu từng phần của một địa chỉ web nội bộ và biết nên kiểm tra gì khi trang không mở được.</p>
+<img class="cover" src="/assets/network.webp" alt="" width="768" height="512">
+<div class="copy">
+<h2>Đọc một địa chỉ trong mạng nhà</h2>
+<p>Trong địa chỉ <code>http://192.168.1.23:8080</code>, <code>http</code> là giao thức, <code>192.168.1.23</code> là IP của thiết bị và <code>8080</code> là cổng mà dịch vụ web đang dùng. Một thiết bị có thể chạy nhiều dịch vụ trên các cổng khác nhau.</p>
+<h2>Kiểm tra từ gần tới xa</h2>
+<ol>
+<li>Trên máy đang chạy dịch vụ, mở <code>http://127.0.0.1:8080</code> nếu dịch vụ lắng nghe trên địa chỉ này. Nếu trang không mở, kiểm tra tiến trình và số cổng.</li>
+<li>Trên máy khác cùng Wi-Fi, mở địa chỉ IP nội bộ của máy chủ. Nếu bước đầu thành công nhưng bước này thất bại, kiểm tra địa chỉ lắng nghe của dịch vụ và cấu hình mạng.</li>
+<li>So sánh kết quả sau khi điện thoại kết nối lại Wi-Fi. Router có thể cấp một địa chỉ IP khác qua DHCP.</li>
+</ol>
+<h2>Phân biệt hai lỗi thường gặp</h2>
+<p><code>Connection refused</code> thường xuất hiện khi kết nối bị từ chối, chẳng hạn cổng đích không có dịch vụ lắng nghe. Thông báo hết thời gian chờ có thể do thiết bị mất kết nối, gói tin bị chặn hoặc nhập nhầm địa chỉ. Dùng log trên máy chủ để xem yêu cầu có tới nơi hay không.</p>
+
+<p class="related"><a href="/bai-viet/android-server.html">Thực hành với máy chủ Android</a></p>
+</div>
+</article></main>
+<footer class="footer"><div class="shell footer-inner"><a class="brand" href="/"><span class="mark" aria-hidden="true">›_</span> Trạm<span class="accent">Tech</span></a><a href="#main">Về đầu trang ↑</a></div></footer>
+</body>
+</html>

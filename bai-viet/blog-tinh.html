@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tạo trang chủ, viết bài đầu tiên và kiểm tra blog ngay trên máy của bạn.">
+<title>Tự làm blog tĩnh với HTML và CSS — Trạm Tech</title>
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="topbar"><div class="shell header-inner">
+<a class="brand" href="/" aria-label="Trạm Tech, trang chủ"><span class="mark" aria-hidden="true">›_</span> Trạm<span class="accent">Tech</span></a>
+<nav aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/#bai-viet" aria-current="location">Bài viết</a><a href="/#gioi-thieu">Giới thiệu</a></nav>
+<div class="tools"><button class="icon-button" id="theme" type="button" aria-label="Bật giao diện sáng" title="Đổi giao diện"><span aria-hidden="true">☀</span></button></div>
+</div></header>
+<main class="reader" id="main"><article>
+<a class="back" href="/#bai-viet">Tất cả bài viết</a>
+<div><span class="tag web">Lập trình web</span> <span class="read-time"> · 3 phút đọc</span></div>
+<h1>Tự làm blog tĩnh với HTML và CSS</h1>
+<p class="lede">Tạo trang chủ, viết bài đầu tiên và kiểm tra blog ngay trên máy của bạn.</p>
+<img class="cover" src="/assets/web.webp" alt="" width="768" height="512">
+<div class="copy">
+<h2>Mở đầu với ba tệp</h2>
+<p>Đặt <code>index.html</code>, <code>styles.css</code> và <code>bai-dau-tien.html</code> trong cùng thư mục. Trang chủ giới thiệu chủ đề blog và dẫn tới bài viết. Tệp CSS chứa kiểu chữ, màu sắc và bố cục dùng chung.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Blog của tôi&lt;/title&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Blog của tôi&lt;/h1&gt;
+    &lt;a href="bai-dau-tien.html"&gt;Đọc bài đầu tiên&lt;/a&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<h2>Viết bài đầu tiên</h2>
+<p>Sao chép cấu trúc trên vào trang bài viết. Đặt tiêu đề bài ở thẻ <code>h1</code>, chia nội dung thành các mục <code>h2</code> và thêm liên kết về <code>index.html</code>. Nếu bài có ảnh, thêm văn bản thay thế khi ảnh mang thông tin cần thiết.</p>
+<h2>Thử ở cả màn hình nhỏ</h2>
+<p>Mở <code>index.html</code> trong trình duyệt, bấm qua bài viết rồi thu hẹp cửa sổ. Giới hạn chiều rộng cột chữ bằng <code>max-width: 68ch</code>, chừa khoảng cách hai bên và đặt <code>max-width: 100%</code> cho ảnh. Mở thử trang trên điện thoại trước khi chia sẻ.</p>
+
+<p class="related"><a href="/bai-viet/android-server.html">Thử chạy blog trên điện thoại Android</a></p>
+</div>
+</article></main>
+<footer class="footer"><div class="shell footer-inner"><a class="brand" href="/"><span class="mark" aria-hidden="true">›_</span> Trạm<span class="accent">Tech</span></a><a href="#main">Về đầu trang ↑</a></div></footer>
+</body>
+</html>

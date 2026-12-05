@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dùng Termux để phục vụ một trang web thử nghiệm và mở trang đó từ máy tính trong cùng mạng Wi-Fi.">
+<title>Biến điện thoại Android cũ thành máy chủ mini — Trạm Tech</title>
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="topbar"><div class="shell header-inner">
+<a class="brand" href="/" aria-label="Trạm Tech, trang chủ"><span class="mark" aria-hidden="true">›_</span> Trạm<span class="accent">Tech</span></a>
+<nav aria-label="Điều hướng chính"><a href="/">Trang chủ</a><a href="/#bai-viet" aria-current="location">Bài viết</a><a href="/#gioi-thieu">Giới thiệu</a></nav>
+<div class="tools"><button class="icon-button" id="theme" type="button" aria-label="Bật giao diện sáng" title="Đổi giao diện"><span aria-hidden="true">☀</span></button></div>
+</div></header>
+<main class="reader" id="main"><article>
+<a class="back" href="/#bai-viet">Tất cả bài viết</a>
+<div><span class="tag homelab">Homelab</span> <span class="read-time"> · 4 phút đọc</span></div>
+<h1>Biến điện thoại Android cũ thành máy chủ mini</h1>
+<p class="lede">Dùng Termux để phục vụ một trang web thử nghiệm và mở trang đó từ máy tính trong cùng mạng Wi-Fi.</p>
+<img class="cover" src="/assets/android.webp" alt="" width="768" height="512">
+<div class="copy">
+<h2>Chuẩn bị một thư mục web riêng</h2>
+<p>Mở Termux trên điện thoại. Tạo thư mục dành riêng cho trang web để bạn biết chính xác những tệp nào có thể được đọc qua HTTP. Các lệnh dưới đây cài Python và tạo một trang thử.</p>
+<pre><code>pkg install python
+mkdir -p ~/web-demo
+printf '%s\n' '&lt;!doctype html&gt;&lt;meta charset="utf-8"&gt;&lt;h1&gt;Xin chào từ Android&lt;/h1&gt;' &gt; ~/web-demo/index.html</code></pre>
+<h2>Chạy máy chủ</h2>
+<pre><code>python -m http.server 8080 --bind 0.0.0.0 --directory "$HOME/web-demo"</code></pre>
+<p>Giữ phiên Termux mở. Trên điện thoại, vào phần thông tin Wi-Fi hoặc chi tiết mạng đang kết nối để xem địa chỉ IP. Nếu địa chỉ là <code>192.168.1.23</code>, hãy mở <code>http://192.168.1.23:8080</code> trên máy tính cùng mạng. Thay địa chỉ ví dụ bằng địa chỉ thực của bạn.</p>
+<h2>Đọc log khi tải trang</h2>
+<p>Mỗi lần trình duyệt tải trang, Termux ghi lại yêu cầu. Mã <code>200</code> báo máy chủ đã trả nội dung. Nếu máy tính không kết nối được, hãy thử mở <code>http://127.0.0.1:8080</code> ngay trên điện thoại để kiểm tra tiến trình trước, sau đó kiểm tra lại Wi-Fi và địa chỉ IP. Một số mạng khách chặn thiết bị giao tiếp với nhau.</p>
+<h2>Dừng và thử lại</h2>
+<p>Nhấn <kbd>Ctrl</kbd> + <kbd>C</kbd> trong Termux để dừng. Khi muốn thử blog của chính mình, chép <code>index.html</code> và các tệp CSS, JavaScript, hình ảnh vào thư mục web rồi chạy lại lệnh. Dùng <code>http.server</code> cho thử nghiệm trong mạng tin cậy. Để đưa blog lên Internet, dùng dịch vụ lưu trữ web hoặc cấu hình máy chủ dành cho triển khai thực tế.</p>
+<p>Tài liệu <a href="https://github.com/termux/termux-app">Termux</a> · <a href="https://docs.python.org/3/library/http.server.html">Python http.server</a></p>
+
+<p class="related"><a href="/bai-viet/mang-nha.html">Đọc tiếp về IP nội bộ, cổng và mạng nhà</a></p>
+</div>
+</article></main>
+<footer class="footer"><div class="shell footer-inner"><a class="brand" href="/"><span class="mark" aria-hidden="true">›_</span> Trạm<span class="accent">Tech</span></a><a href="#main">Về đầu trang ↑</a></div></footer>
+</body>
+</html>
